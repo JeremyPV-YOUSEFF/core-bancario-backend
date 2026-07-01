@@ -1,13 +1,41 @@
 from sqlalchemy.orm import Session
 from app.repositories import rep_clientes, rep_creditos
 
-# Tablas de referencia
 TEA_POR_TIPO = {
-    "ME": {"min": 28.0, "mid": 40.0, "max": 55.0},
-    "PE": {"min": 18.0, "mid": 25.0, "max": 32.0},
-    "CO": {"min": 22.0, "mid": 33.0, "max": 45.0},
-    "HI": {"min":  9.0, "mid": 11.5, "max": 14.0},
-    "GE": {"min": 12.0, "mid": 15.0, "max": 18.0},
+    # Microempresa
+    "ME": {
+        "min": 22.0,
+        "mid": 30.0,
+        "max": 42.0,
+    },
+
+    # Préstamo Personal
+    "PE": {
+        "min": 12.0,
+        "mid": 18.0,
+        "max": 26.0,
+    },
+
+    # Crédito de Consumo
+    "CO": {
+        "min": 15.0,
+        "mid": 22.0,
+        "max": 30.0,
+    },
+
+    # Hipotecario
+    "HI": {
+        "min": 7.5,
+        "mid": 9.5,
+        "max": 12.0,
+    },
+
+    # Vehicular (o Garantizado, según tu catálogo)
+    "GE": {
+        "min": 8.5,
+        "mid": 11.5,
+        "max": 15.0,
+    },
 }
 
 SECTORES_RIESGO = {

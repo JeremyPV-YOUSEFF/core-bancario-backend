@@ -281,6 +281,7 @@ def generar_cronograma(db: Session, codsolicitud: str) -> dict:
         (sol.codtiposolicitud or "CO"), {"mid": 40.0}
     )["mid"]
     tem = (1 + tea / 100) ** (1 / 12) - 1
+    #Tasa Efectiva Mensua
     cuota = monto * tem * (1 + tem) ** plazo / ((1 + tem) ** plazo - 1) if tem > 0 else monto / plazo
 
     saldo = monto
